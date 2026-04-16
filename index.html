@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>🌹 S∞F - Dashuria e Pafund 🌹</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Segoe UI', 'Dancing Script', 'Georgia', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Zemrat fluturuese */
+        .floating-heart {
+            position: fixed;
+            font-size: 20px;
+            color: rgba(255, 107, 157, 0.8);
+            pointer-events: none;
+            z-index: 999;
+            animation: floatHeart linear forwards;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* MBULESIA ME INICIALET S∞F - PARA SE TE HAPET LETRA */
+        .letter-cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backdrop-filter: blur(5px);
+        }
+
+        .letter-cover.hide {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        /* Kontenieri i inicialeve S∞F */
+        .initials-container {
+            text-align: center;
+            animation: pulseInfinity 1.5s ease infinite;
+        }
+
+        .initials {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-shadow: 0 0 30px #ff6b6b, 0 0 60px #ff4757;
+            letter-spacing: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .infinity-symbol {
+            font-size: 5rem;
+            color: #ffd700;
+            text-shadow: 0 0 30px #ffd700;
+            margin: 0 10px;
+            display: inline-block;
+            animation: infinityGlow 1s ease infinite alternate;
+        }
+
+        @keyframes infinityGlow {
+            from { text-shadow: 0 0 20px #ffd700; transform: scale(1); }
+            to { text-shadow: 0 0 50px #ffaa00, 0 0 80px #ff6b6b; transform: scale(1.05); }
+        }
+
+        @keyframes pulseInfinity {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.2rem;
+            margin-top: 30px;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .tap-text {
+            color: #ffd700;
+            font-size: 0.9rem;
+            margin-top: 50px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Zemra qe pulson rreth inicialeve */
+        .pulsing-heart {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,107,107,0.3), transparent);
+            border-radius: 50%;
+            animation: pulseRing 1.5s ease infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.8); opacity: 0.7; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        /* Kontejneri kryesor i letrës - fillimisht i fshehur */
+        .container {
+            max-width: 550px;
+            width: 100%;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.9) translateY(50px);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            pointer-events: none;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Header me zemra */
+        .heart-header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heart-header h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: titleGlow 2s ease infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+            50% { text-shadow: 0 0 20px rgba(255,215,0,0.8); }
+        }
+
+        /* Letra kryesore me efekt fade in */
+        .letter-container {
+            padding: 30px 25px;
+            background: #fffef7;
+            position: relative;
+        }
+
+        .letter-paper {
+            background: linear-gradient(135deg, #fff9f0 0%, #fff5e6 100%);
+            padding: 35px 28px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,107,107,0.3);
+            position: relative;
+        }
+
+        .letter-paper::before {
+            content: "❤️";
+            position: absolute;
+            top: -18px;
+            left: 25px;
+            font-size: 35px;
+            background: #fff5e6;
+            padding: 0 12px;
+            border-radius: 30px;
+        }
+
+        .letter-paper::after {
+            content: "🌹";
+            position: absolute;
+            bottom: -18px;
+            right: 25px;
+            font-size: 35px;
+            background: #fff5e6;
+            padding: 0 12px;
+            border-radius: 30px;
+        }
+
+        /* Efekti fade in per letren */
+        .fade-in-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-text:nth-child(1) { transition-delay: 0.1s; }
+        .fade-in-text:nth-child(2) { transition-delay: 0.4s; }
+        .fade-in-text:nth-child(3) { transition-delay: 0.7s; }
+        .fade-in-text:nth-child(4) { transition-delay: 1.0s; }
+        .fade-in-text:nth-child(5) { transition-delay: 1.3s; }
+        .fade-in-text:nth-child(6) { transition-delay: 1.6s; }
+        .fade-in-text:nth-child(7) { transition-delay: 1.9s; }
+
+        .greeting {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .letter-text {
+            font-family: 'Georgia', 'Segoe UI', serif;
+            line-height: 1.9;
+            color: #4a2f1d;
+            font-size: 1rem;
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.4rem;
+            font-family: 'Dancing Script', cursive;
+            color: #e74c3c;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px dashed #ffb3b3;
+        }
+
+        /* Butoni i zemres */
+        .heart-action {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: none;
+            color: white;
+            animation: pulse-btn 1.5s infinite;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .heart-action.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Konfeti */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 2.5s linear forwards;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            color: #ffd700;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            z-index: 2000;
+            font-family: 'Dancing Script', cursive;
+            white-space: nowrap;
+            animation: toastFade 2s ease forwards;
+        }
+
+        @keyframes toastFade {
+            0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            80% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        @media (max-width: 500px) {
+            .initials { font-size: 3rem; }
+            .infinity-symbol { font-size: 3rem; }
+            .letter-text { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MBULESIA ME INICIALET S∞F -->
+<div class="letter-cover" id="letterCover">
+    <div class="pulsing-heart" style="position: absolute;"></div>
+    <div class="initials-container">
+        <div class="initials">
+            S <span class="infinity-symbol">∞</span> F
+        </div>
+        <div class="subtitle">Dashuri e pafund...</div>
+        <div class="tap-text">
+            🌹 Prek çdo vend për të hapur letrën 🌹
+        </div>
+    </div>
+</div>
+
+<!-- KONTEJNERI I LETRES -->
+<div class="container" id="letterContainer">
+    <!-- Header me zemra -->
+    <div class="heart-header">
+        <h1>🌹 Për Ty, Dashuria Ime 🌹</h1>
+    </div>
+
+    <!-- Letra e dashurise -->
+    <div class="letter-container">
+        <div class="letter-paper">
+            <div class="greeting fade-in-text">💖 E dashura ime, 💖</div>
+            
+            <div class="letter-text fade-in-text">
+                Ndonjehere ndalem dhe mendoj per ty… dhe zemra ime mbushet me nje ndjenje qe nuk di ta shpjegoj plotesisht. 
+                Sikur bota ndalet per nje moment, dhe mbetem vetem une dhe ti ne mendimet e mia. 
+                Ti nuk je thjesht dikush qe e dua… ti je arsyeja pse zemra ime rreh ndryshe.
+            </div>
+
+            <div class="letter-text fade-in-text">
+                Qe kur ke hyre ne jeten time, gjithqka ka ndryshuar. Ngjyrat duken me te bukura, ditet me te lehta, 
+                dhe netet me te mbushura me mendime per ty. Qdo moment me ty eshte nje kujtim qe dua ta mbaj pergjithmone, 
+                sikur nje thesar qe nuk dua ta humbas kurre.
+            </div>
+
+            <div class="letter-text fade-in-text">
+                Ka raste kur te shikoj dhe nuk kam nevoje te them asgje… sepse ne syte e tu gjej qetesine time, 
+                ngrohtesine time, dhe gjithqka qe kam kerkuar ndonjehere. Ti me ben te ndihem i plote… 
+                sikur pa ty, dicka brenda meje do te mungonte gjithmone.
+            </div>
+
+            <div class="letter-text fade-in-text">
+                Me pelqen gjithqka tek ti… buzeqeshja jote qe me shkrin, zeri yt qe me qeteson, 
+                dhe menyra si me ben te ndihem sikur jam njeriu me i rendesishem ne boten tende. 
+                Dhe e verteta eshte… ti je gjithqka per mua.
+            </div>
+
+            <div class="letter-text fade-in-text">
+                Nese nje dite do me duhej te zgjidhja mes gjithqkaje ne kete bote dhe teje… 
+                une do te zgjidhja ty, pa menduar asnje sekonde. Sepse jeta ime pa ty nuk do te ishte jete… 
+                do ishte vetem ekzistence pa kuptim.
+            </div>
+
+            <div class="letter-text fade-in-text">
+                Te dua me nje dashuri qe nuk shuhet, qe rritet qdo dite, qe me mbush shpirtin dhe zemren me drite. 
+                Dhe premtoj qe do jem gjithmone aty per ty… ne qdo moment, ne qdo dite, ne qdo enderr.
+            </div>
+
+            <div class="signature fade-in-text">
+                💝 Pergjithmone i yti 💝<br>
+                ❤️ S ∞ F - Dashuri e pafund ❤️
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="heart-action" id="heartButton">
+    ❤️
+</button>
+
+<script>
+    // ==================== ZEMRAT FLUTURUESE ====================
+    function createFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        const heartsList = ['❤️', '💖', '💗', '💓', '💕', '💝', '🌹', '🌸', '💘', '💖'];
+        heart.innerHTML = heartsList[Math.floor(Math.random() * heartsList.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        const duration = Math.random() * 4 + 3;
+        heart.style.animationDuration = duration + 's';
+        document.body.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, duration * 1000);
+    }
+    
+    setInterval(createFloatingHeart, 400);
+    
+    // ==================== HAPJA E LETRES ====================
+    const cover = document.getElementById('letterCover');
+    const container = document.getElementById('letterContainer');
+    const heartButtonFixed = document.getElementById('heartButton');
+    
+    function openLetter() {
+        // Fsheh mbulesen
+        cover.classList.add('hide');
+        // Shfaq kontejnerin e letres
+        container.classList.add('show');
+        // Shfaq butonin e zemres
+        heartButtonFixed.classList.add('show');
+        
+        // Krijo konfeti per hapje
+        createConfetti();
+        
+        // Shfaq mesazh
+        showToast('🌹 Letra u hap! Lexo dashurine time... 🌹');
+        
+        // Fillo animacionin fade-in te tekstit
+        setTimeout(() => {
+            const fadeElements = document.querySelectorAll('.fade-in-text');
+            fadeElements.forEach(el => {
+                el.classList.add('visible');
+            });
+        }, 200);
+    }
+    
+    // Kliko ne cdo pjese te mbuleses per te hapur letren
+    cover.addEventListener('click', openLetter);
+    
+    // ==================== EFEKTI FADE IN PER LETREN ====================
+    function checkFadeIn() {
+        const fadeElements = document.querySelectorAll('.fade-in-text');
+        fadeElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 50 && container.classList.contains('show')) {
+                el.classList.add('visible');
+            }
+        });
+    }
+    
+    window.addEventListener('scroll', checkFadeIn);
+    
+    // ==================== KONFETI ====================
+    function createConfetti() {
+        for (let i = 0; i < 120; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti-piece');
+            confetti.style.left = Math.random() * 100 + '%';
+            const colors = ['#ff6b6b', '#ffd700', '#ff69b4', '#87ceeb', '#98fb98', '#ffa07a'];
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.width = Math.random() * 10 + 4 + 'px';
+            confetti.style.height = Math.random() * 10 + 4 + 'px';
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 2500);
+        }
+    }
+    
+    // ==================== TOAST MESAZHE ====================
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.classList.add('toast-message');
+        toast.innerHTML = message;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.remove();
+        }, 2000);
+    }
+    
+    // ==================== BUTONI I ZEMRES ====================
+    heartButtonFixed.addEventListener('click', () => {
+        createConfetti();
+        showToast('❤️ Të dua pafundësisht, zemra ime! S∞F ❤️');
+        for(let i = 0; i < 20; i++) {
+            setTimeout(createFloatingHeart, i * 50);
+        }
+        heartButtonFixed.style.transform = 'scale(1.3)';
+        setTimeout(() => {
+            heartButtonFixed.style.transform = '';
+        }, 300);
+    });
+    
+    // ==================== INICIALET S∞F EFEKTE SHTESE ====================
+    // Krijo rreth drite rreth inicialeve
+    const initialsContainer = document.querySelector('.initials-container');
+    if (initialsContainer) {
+        setInterval(() => {
+            const rings = document.querySelectorAll('.pulsing-heart');
+            rings.forEach(ring => {
+                ring.style.transform = 'scale(1)';
+                setTimeout(() => {
+                    ring.style.transform = '';
+                }, 500);
+            });
+        }, 2000);
+    }
+    
+    // Mesazh mireseardhjeje
+    setTimeout(() => {
+        if (!cover.classList.contains('hide')) {
+            showToast('🌹 S∞F - Dashuria jote pret... prek per te hapur 🌹');
+        }
+    }, 1000);
+    
+    // Krijo zemra ne fillim
+    for(let i = 0; i < 15; i++) {
+        setTimeout(createFloatingHeart, i * 100);
+    }
+    
+    console.log('%c🌹 S∞F - DASHURI E PAFUND 🌹', 'color: #ff6b6b; font-size: 20px; font-weight: bold;');
+    console.log('%cTi je gjithçka për mua ❤️', 'color: #ffd700; font-size: 16px;');
+    
+    // Parandalimi i zoom out
+    document.addEventListener('touchmove', function(e) {
+        if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+    
+    // Efekti i shkelqimit per titull
+    const greetingTitle = document.querySelector('.greeting');
+    if (greetingTitle) {
+        setInterval(() => {
+            greetingTitle.style.textShadow = '0 0 10px #ff6b6b';
+            setTimeout(() => {
+                greetingTitle.style.textShadow = '';
+            }, 500);
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
